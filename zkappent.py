@@ -85,10 +85,12 @@ def main() -> None:
     total_entropy = 0.0
     count_valid = 0
 
-    for addr in args.addresses:
-        print(f"🔍 Analyzing {addr} ...")
+     total = len(args.addresses)
+    for i, addr in enumerate(args.addresses, start=1):
+        print(f"🔍 Analyzing ({i}/{total}) {addr} ...")  # 👈 Added progress counter
         result = analyze_contract(w3, addr, args.block)
         results.append(result)
+        
         if "entropy" in result:
             total_entropy += result["entropy"]
             count_valid += 1
