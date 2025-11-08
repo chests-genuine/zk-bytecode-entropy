@@ -70,7 +70,11 @@ def analyze_contract(w3: Web3, address: str, block: str) -> Dict[str, Any]:
 def main() -> None:
     start_time = time.time()
     args = parse_args()
-
+  # ✅ New: Simple RPC format validation
+    if not args.rpc.startswith("http"):
+        print("❌ Invalid RPC URL format. It must start with 'http' or 'https'.")
+        sys.exit(1)
+        
     w3 = Web3(Web3.HTTPProvider(args.rpc, request_kwargs={"timeout": args.timeout}))
     if not w3.is_connected():
         print("❌ RPC connection failed. Check your --rpc or RPC_URL.")
